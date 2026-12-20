@@ -21,7 +21,7 @@ const pkg = readJson('package.json') as PackageJson;
 
 /**
  * Text files Git would commit (tracked, or new and not ignored), minus
- * specs/ and this test file. Respecting .gitignore skips node_modules/,
+ * specs/, CHANGELOG.md and this test file. Respecting .gitignore skips node_modules/,
  * dist/ and editor folders such as .idea/.
  */
 function sourceFiles(): string[] {
@@ -34,10 +34,18 @@ function sourceFiles(): string[] {
     .split('\n')
     .filter(Boolean);
 
-  return files
-    .filter((file) => !file.startsWith('specs/') && !binary.test(file))
-    .map((file) => join(root, file))
-    .filter((path) => path !== thisFile && existsSync(path));
+  return (
+    files
+      // specs/ and CHANGELOG.md describe history, which may name the scaffold.
+      .filter(
+        (file) =>
+          !file.startsWith('specs/') &&
+          file !== 'CHANGELOG.md' &&
+          !binary.test(file),
+      )
+      .map((file) => join(root, file))
+      .filter((path) => path !== thisFile && existsSync(path))
+  );
 }
 
 describe('Phase 0 project setup', () => {

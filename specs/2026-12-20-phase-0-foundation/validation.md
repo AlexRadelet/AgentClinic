@@ -39,8 +39,9 @@ Tests in `tests/unit/home.test.ts`.
 Tests in `tests/unit/project.test.ts`.
 
 - [x] **P0-3.1** _(test)_ `index.html` and `src/main.ts` no longer exist.
-- [x] **P0-3.2** _(test)_ No file that Git would commit, outside `specs/`,
-      contains `WebStorm`, `WS playground`, or `//TIP`.
+- [x] **P0-3.2** _(test)_ No file that Git would commit, outside `specs/`
+      and `CHANGELOG.md` (both describe history), contains `WebStorm`,
+      `WS playground`, or `//TIP`.
 - [x] **P0-3.3** _(test)_ `tsconfig.json` has `"strict": true`.
 - [x] **P0-3.4** _(test)_ `package.json` declares
       `"engines": { "node": ">=22" }`.
