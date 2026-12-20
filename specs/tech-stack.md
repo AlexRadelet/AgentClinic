@@ -38,16 +38,32 @@ Alternatives we considered:
 | Runtime                  | **Node.js 22 LTS** or newer        | Served with `@hono/node-server`.                                                                                  |
 | Server framework         | **Hono**                           | Routing, middleware, and server-side JSX rendering.                                                               |
 | Dev server / build       | **Vite** (already in the repo)     | Uses `@hono/vite-dev-server` in dev and `vite build` for the server and assets.                                   |
-| Validation               | **Zod** + `@hono/zod-validator`    | Validates form and route input on the server, with shared types.                                                  |
+| Input validation         | **Zod** + `@hono/zod-validator`    | Validates form and route input on the server, with shared types.                                                  |
 | Database                 | **SQLite**                         | One file, no extra infrastructure. Accessed with `better-sqlite3`.                                                |
 | Data access / migrations | **Drizzle ORM** + drizzle-kit      | Typed schema, queries, and SQL migrations.                                                                        |
 | Progressive enhancement  | **htmx** (optional, small)         | Partial page updates, such as picking a time slot, without a client framework.                                    |
 | Styling                  | **Modern plain CSS**               | Custom properties, nesting, container queries, and `:has()`. Builds on the existing `public/style.css` and fonts. |
-| Unit / integration tests | **Vitest**                         | Tests route handlers with Hono's `app.request()` and no running server.                                           |
+| Unit / integration tests | **Vitest**                         | Tests route handlers with Hono's `app.request()` and no running server. Also encodes each phase's validation.     |
 | End-to-end tests         | **Playwright**                     | Tests key user journeys in Chromium, Firefox, and WebKit.                                                         |
 | Formatting               | **Prettier** (already in the repo) | Uses the existing `.prettierrc`.                                                                                  |
 | Linting                  | **ESLint** + `typescript-eslint`   | Added in Phase 0.                                                                                                 |
-| CI                       | **GitHub Actions**                 | Runs typecheck, lint, unit tests, and e2e tests on every push.                                                    |
+| CI                       | **GitHub Actions**                 | Runs `npm run validate` on every push and pull request. E2E tests join it in Phase 7.                             |
+
+## Validating a phase
+
+Each phase spec has a `validation.md` that says when the work can be merged.
+We turn those criteria into **Vitest tests** wherever we can, instead of
+leaving them as manual checks:
+
+- Each behavior in `validation.md` (status codes, page content, HTML
+  structure, form errors, booking rules) has at least one Vitest test.
+  Name the test so it is easy to match to the item it covers.
+- Only what a test cannot see stays manual, such as how a page looks in a
+  browser. Mark these items as manual in `validation.md`.
+- **`npm run validate`** is the single command that checks a phase. It runs
+  `typecheck`, `lint`, `format:check`, `test`, and `build`, and stops at the
+  first failure. A phase is ready to merge when `npm run validate` passes
+  locally, CI is green, and the remaining manual items are ticked.
 
 ## Proposed project layout
 

@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   check:
-    name: Typecheck, lint, test, build
+    name: Validate
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -26,8 +26,5 @@ jobs:
           cache: npm
 
       - run: npm ci
-      - run: npm run typecheck
-      - run: npm run lint
-      - run: npm run format:check
-      - run: npm test
-      - run: npm run build
+      # Same gate as locally: typecheck, lint, format check, test, build.
+      - run: npm run validate
