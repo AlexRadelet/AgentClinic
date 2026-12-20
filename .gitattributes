@@ -1,0 +1,6 @@
+# Keep LF line endings in the repo and in working copies on every OS,
+# so Prettier's check gives the same result on Windows and in CI.
+* text=auto eol=lf
+
+*.woff2 binary
+*.svg text eol=lf
