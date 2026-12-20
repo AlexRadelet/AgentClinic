@@ -55,11 +55,16 @@ Each phase spec has a `validation.md` that says when the work can be merged.
 We turn those criteria into **Vitest tests** wherever we can, instead of
 leaving them as manual checks:
 
+- Give each item in `validation.md` an ID made of the phase and its
+  position, such as `P3-2.1` (phase 3, section 2, item 1).
 - Each behavior in `validation.md` (status codes, page content, HTML
   structure, form errors, booking rules) has at least one Vitest test.
-  Name the test so it is easy to match to the item it covers.
+  Start the test name with the item's ID in brackets, such as
+  `it('[P3-2.1] lists every ailment', ...)`, and mark the item _(test)_.
+- Project setup that a test can read (files, config, scripts, CI) is tested
+  the same way, in `tests/unit/project.test.ts`.
 - Only what a test cannot see stays manual, such as how a page looks in a
-  browser. Mark these items as manual in `validation.md`.
+  browser. Mark these items _(manual)_ in `validation.md`.
 - **`npm run validate`** is the single command that checks a phase. It runs
   `typecheck`, `lint`, `format:check`, `test`, and `build`, and stops at the
   first failure. A phase is ready to merge when `npm run validate` passes

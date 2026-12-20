@@ -70,3 +70,22 @@ a good place to commit.
 - **5.2** Update `src/README.md` with the commands for dev, test, lint,
   typecheck, and build.
 - **5.3** Go through [validation.md](./validation.md) and tick every item.
+
+## 6. Replanning: automated validation (on the `replanning` branch)
+
+Added after Phase 0 was validated (decision D10 in
+[requirements.md](./requirements.md)).
+
+- **6.1** Add the `validate` script to `package.json`: typecheck, lint,
+  format check, test, and build, stopping at the first failure.
+- **6.2** Make CI run `npm ci` and `npm run validate` instead of separate
+  steps.
+- **6.3** Give every item in [validation.md](./validation.md) an ID
+  (`P0-x.y`) and mark it _(test)_ or _(manual)_.
+- **6.4** Prefix the `GET /` tests in `tests/unit/home.test.ts` with their
+  IDs, and add tests for "no `<script>`" and the stylesheet link.
+- **6.5** Add `tests/unit/project.test.ts` for the project setup items:
+  removed demo files, no leftovers, strict mode, Node engine, public assets,
+  `validate` script, CI workflow, roadmap, and README.
+- **6.6** Document the approach in [tech-stack.md](../tech-stack.md) and
+  [roadmap.md](../roadmap.md), and add `npm run validate` to the README.

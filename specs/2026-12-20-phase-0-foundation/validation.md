@@ -3,63 +3,66 @@
 Phase 0 can be merged when **every box below is ticked**. Steps are in
 [plan.md](./plan.md). Scope is in [requirements.md](./requirements.md).
 
-## 1. Automated checks (all must pass locally, from a clean install)
+As set in [tech-stack.md](../tech-stack.md#validating-a-phase), each item has
+an ID. Items marked _(test)_ are checked by a Vitest test whose name starts
+with that ID, so `npm run validate` covers them. Items marked _(manual)_ are
+the few that a test cannot see.
 
-Start from a clean install: `rm -rf node_modules dist && npm ci`.
+## 1. The gate
 
-- [x] `npm run typecheck` exits with code 0.
-- [x] `npm run lint` exits with code 0 and reports no warnings.
-- [x] `npm test` exits with code 0. At least one test covers `GET /`.
-- [x] `npm run build` exits with code 0 and writes `dist/index.js`.
-- [x] `npx prettier --check .` reports no formatting changes.
+- [x] **P0-1.1** From a clean install (`rm -rf node_modules dist && npm ci`),
+      `npm run validate` exits with code 0. It runs, in order and stopping at
+      the first failure:
+  - `typecheck`: `tsc --noEmit`, strict mode.
+  - `lint`: ESLint with `typescript-eslint` strict rules and no warnings. This
+    also forbids `any` without an explicit disable comment.
+  - `format:check`: Prettier reports no changes.
+  - `test`: every Vitest test below passes.
+  - `build`: `vite build` writes `dist/index.js`.
 
 ## 2. Behavior of `GET /`
 
-These are covered by `tests/unit/home.test.ts`:
+Tests in `tests/unit/home.test.ts`.
 
-- [x] Status is `200`.
-- [x] `Content-Type` starts with `text/html`.
-- [x] The body contains "AgentClinic is open".
+- [x] **P0-2.1** _(test)_ Status is `200`.
+- [x] **P0-2.2** _(test)_ `Content-Type` starts with `text/html`.
+- [x] **P0-2.3** _(test)_ The body contains "AgentClinic is open".
+- [x] **P0-2.4** _(test)_ The HTML starts with `<!doctype html>`, has
+      `<html lang="en">`, a `<title>` that contains "AgentClinic", and a
+      `<main>` element.
+- [x] **P0-2.5** _(test)_ The page works without JavaScript: it contains no
+      `<script>`.
+- [x] **P0-2.6** _(test)_ The page links `/style.css`.
 
-Check these by hand, or with a test assertion:
+## 3. Project setup
 
-- [x] The HTML starts with `<!doctype html>`, has `<html lang="en">`, a
-      `<title>` that contains "AgentClinic", and a `<main>` element.
-      _(Covered by a test assertion.)_
+Tests in `tests/unit/project.test.ts`.
 
-## 3. Manual checks
+- [x] **P0-3.1** _(test)_ `index.html` and `src/main.ts` no longer exist.
+- [x] **P0-3.2** _(test)_ No file that Git would commit, outside `specs/`,
+      contains `WebStorm`, `WS playground`, or `//TIP`.
+- [x] **P0-3.3** _(test)_ `tsconfig.json` has `"strict": true`.
+- [x] **P0-3.4** _(test)_ `package.json` declares
+      `"engines": { "node": ">=22" }`.
+- [x] **P0-3.5** _(test)_ `public/style.css` and both font files exist.
+- [x] **P0-3.6** _(test)_ The `validate` script runs typecheck, lint, format
+      check, test, and build, in that order.
+- [x] **P0-3.7** _(test)_ `.github/workflows/ci.yml` runs `npm ci` and
+      `npm run validate` on Node 22, on `push` and `pull_request`.
+- [x] **P0-3.8** _(test)_ Roadmap items 0.1 to 0.4 are marked ☑ in
+      `specs/roadmap.md`.
+- [x] **P0-3.9** _(test)_ `src/README.md` documents every npm script.
 
-- [ ] `npm run dev` starts. Opening the URL it prints shows
-      "AgentClinic is open", styled with the project font.
-      _(Server and text checked over HTTP; the font still needs a look in a
-      browser.)_
-- [x] `/style.css` and the fonts load without 404 errors (browser
-      Network tab). _(Checked over HTTP, in dev and with `npm start`.)_
-- [x] With JavaScript turned off in the browser, the page looks the same.
-      _(The production HTML contains no `<script>`.)_
-- [x] Editing the text in `src/server.tsx` while `npm run dev` runs updates
-      the page without restarting the server.
-- [x] `npm run build && npm start` serves the same page.
+## 4. Manual checks
 
-## 4. Cleanup and constitution compliance
-
-- [x] `index.html` and `src/main.ts` no longer exist.
-- [x] A search for `WebStorm`, `WS playground`, `counter`, and `//TIP`
-      finds nothing outside `node_modules/` and `specs/`.
-- [x] No `any` without a comment explaining it (`grep -rn ": any" src tests`).
-- [x] `tsconfig.json` still has `"strict": true`.
-- [x] `package.json` declares `"engines": { "node": ">=22" }`.
+- [ ] **P0-4.1** _(manual)_ `npm run dev`, then open the printed URL in a
+      browser: the page shows "AgentClinic is open" in the JetBrains Sans
+      font.
+- [x] **P0-4.2** _(manual)_ Editing the text in `src/server.tsx` while
+      `npm run dev` runs updates the page without restarting the server.
+- [x] **P0-4.3** _(manual)_ `npm run build && npm start` serves the page on
+      port 3000, and `/style.css` and the fonts load without 404 errors.
 
 ## 5. CI
 
-- [x] `.github/workflows/ci.yml` exists and runs `npm ci`, typecheck, lint,
-      test, and build on Node 22, on `push` and `pull_request`.
-- [x] If a GitHub remote exists, the latest run on the branch is green. If
-      there is no remote yet, this box is ticked once the workflow file has
-      been reviewed, and the first real run is checked after the remote is
-      created.
-
-## 6. Documentation
-
-- [x] Roadmap items 0.1 to 0.4 are marked ☑ in `specs/roadmap.md`.
-- [x] `src/README.md` lists the commands to run, test, and build the site.
+- [ ] **P0-5.1** The latest CI run on the branch is green.

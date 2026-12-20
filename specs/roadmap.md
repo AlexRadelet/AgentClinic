@@ -4,6 +4,10 @@ The high-level implementation order, going from **foundation to features**.
 Each phase is deliberately small: a phase should take one sitting, end in a
 working and deployable site, and include tests for what it adds.
 
+A phase is done when `npm run validate` passes and CI is green. Its
+`validation.md` criteria are written as Vitest tests wherever possible (see
+[tech-stack.md](./tech-stack.md#validating-a-phase)).
+
 Legend: ☐ not started · ◐ in progress · ☑ done
 
 ---
@@ -25,11 +29,13 @@ Legend: ☐ not started · ◐ in progress · ☑ done
 
 - Add ESLint, Vitest, and the first route test for `GET /`.
 - Add `npm run typecheck`, `npm run lint`, and `npm test` scripts.
+- Add `npm run validate`, which runs every check, and turn the phase's
+  validation items into Vitest tests.
 
 ### 0.4 CI ☑
 
-- Add a GitHub Actions workflow that runs typecheck, lint, and tests on
-  every push.
+- Add a GitHub Actions workflow that runs `npm run validate` on every push
+  and pull request.
 
 ## Phase 1: Layout shell
 

@@ -20,8 +20,9 @@ into that foundation. It adds no product features.
 
 At the end of Phase 0, a developer can clone the repo and run `npm install`
 and `npm run dev`. They see a server-rendered page that says
-"AgentClinic is open". They can also run typecheck, lint, tests, and build
-with one command each. CI runs the same checks on every push.
+"AgentClinic is open". They can run typecheck, lint, tests, and build with
+one command each, or all of them with `npm run validate`. CI runs
+`npm run validate` on every push.
 
 ## In scope
 
@@ -51,13 +52,17 @@ with one command each. CI runs the same checks on every push.
   Prettier.
 - Add Vitest and a first test for `GET /` using `app.request()`, without a
   running server.
-- Add the scripts `typecheck`, `lint`, `test`, and `format`, and keep
-  `build` working.
+- Add the scripts `typecheck`, `lint`, `test`, `format`, and
+  `format:check`, and keep `build` working.
+- Add `validate`, which runs typecheck, lint, format check, test, and build
+  in that order (decision D10).
+- Express the items of [validation.md](./validation.md) as Vitest tests
+  wherever a test can check them (D10).
 
 ### 0.4 CI
 
 - Add `.github/workflows/ci.yml`. On every push and pull request, it runs
-  install, typecheck, lint, test, and build on Node 22.
+  `npm ci` and `npm run validate` on Node 22.
 
 ## Out of scope
 
@@ -71,17 +76,18 @@ with one command each. CI runs the same checks on every push.
 
 ## Decisions
 
-| #   | Decision                                                                                                                    | Rationale                                                                                 |
-| --- | --------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| D1  | **Delete `index.html` and `src/main.ts`.** Hono renders every page. There is no client entry point.                         | Principle 4, "Server-first". A client entry can come back later for htmx (roadmap 6.5).   |
-| D2  | **Hono JSX** (`jsx: react-jsx`, `jsxImportSource: hono/jsx`) and no React.                                                  | As decided in tech-stack.md.                                                              |
-| D3  | **Vite stays the dev server and build tool.** Use `@hono/vite-dev-server` in dev and `@hono/vite-build/node` for the build. | Reuses the existing scaffold, as in tech-stack.md.                                        |
-| D4  | **`tsc --noEmit` is the `typecheck` script.** `build` only runs `vite build`.                                               | Keeps the type check and the bundling separate. CI runs both.                             |
-| D5  | **The server entry file is `src/server.tsx`.** tech-stack.md says `server.ts`, but the file contains JSX.                   | A `.tsx` extension is needed for JSX. This is a small deviation from the proposed layout. |
-| D6  | **Tests live in `tests/unit/`.**                                                                                            | Matches the layout in tech-stack.md.                                                      |
-| D7  | **Node 22 LTS or newer**, declared in `package.json` `engines` and used in CI.                                              | As stated in tech-stack.md.                                                               |
-| D8  | **npm** is the package manager, and `package-lock.json` is committed.                                                       | The repo already uses npm scripts. CI uses `npm ci`.                                      |
-| D9  | **These spec files are written in English.**                                                                                | Consistent with the rest of `specs/`.                                                     |
+| #   | Decision                                                                                                                                                                              | Rationale                                                                                                    |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| D1  | **Delete `index.html` and `src/main.ts`.** Hono renders every page. There is no client entry point.                                                                                   | Principle 4, "Server-first". A client entry can come back later for htmx (roadmap 6.5).                      |
+| D2  | **Hono JSX** (`jsx: react-jsx`, `jsxImportSource: hono/jsx`) and no React.                                                                                                            | As decided in tech-stack.md.                                                                                 |
+| D3  | **Vite stays the dev server and build tool.** Use `@hono/vite-dev-server` in dev and `@hono/vite-build/node` for the build.                                                           | Reuses the existing scaffold, as in tech-stack.md.                                                           |
+| D4  | **`tsc --noEmit` is the `typecheck` script.** `build` only runs `vite build`.                                                                                                         | Keeps the type check and the bundling separate. CI runs both.                                                |
+| D5  | **The server entry file is `src/server.tsx`.** tech-stack.md says `server.ts`, but the file contains JSX.                                                                             | A `.tsx` extension is needed for JSX. This is a small deviation from the proposed layout.                    |
+| D6  | **Tests live in `tests/unit/`.**                                                                                                                                                      | Matches the layout in tech-stack.md.                                                                         |
+| D7  | **Node 22 LTS or newer**, declared in `package.json` `engines` and used in CI.                                                                                                        | As stated in tech-stack.md.                                                                                  |
+| D8  | **npm** is the package manager, and `package-lock.json` is committed.                                                                                                                 | The repo already uses npm scripts. CI uses `npm ci`.                                                         |
+| D9  | **These spec files are written in English.**                                                                                                                                          | Consistent with the rest of `specs/`.                                                                        |
+| D10 | **Validation is automated.** Each `validation.md` item has an ID, and a Vitest test named after it when a test can check it. `npm run validate` is the merge gate, locally and in CI. | Added when replanning after Phase 0, following tech-stack.md. Keeps manual checks to what a test cannot see. |
 
 ## Constraints
 
