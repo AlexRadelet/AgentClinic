@@ -1,3 +1,14 @@
+/*
+ * Base styles. Responsive and mobile-first (see specs/tech-stack.md,
+ * "Responsive design"): the rules below target small screens, and larger
+ * layouts are added with min-width media queries at the shared breakpoints,
+ * 40rem and 64rem. Media queries cannot read custom properties, so the
+ * breakpoints are written out where they are used.
+ *
+ * No fixed width or min-width wider than 320px: tests/unit/responsive.test.ts
+ * checks this.
+ */
+
 @font-face {
   font-family: 'JetBrains Sans';
   src: url('fonts/JetBrainsSans-Regular.woff2') format('woff2');
@@ -10,30 +21,73 @@
   font-display: swap;
 }
 
+:root {
+  /* Fluid sizes: grow smoothly from a 320px phone to a wide screen. */
+  --font-size-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --font-size-h1: clamp(1.75rem, 1.4rem + 1.75vw, 2.75rem);
+  --space-page: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  --content-max: 72rem;
+  /* Minimum size of anything you tap or click (WCAG 2.5.5). */
+  --tap-target: 2.75rem;
+
+  font-family: 'JetBrains Sans', system-ui, sans-serif;
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-:root {
-  font-family: 'JetBrains Sans', system-ui, sans-serif;
-  line-height: 1.5;
-  -webkit-text-size-adjust: 100%;
-}
-
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  min-height: 100dvh;
+  /* Long words and URLs wrap instead of making the page scroll sideways. */
+  overflow-wrap: break-word;
 }
 
-img {
-  max-width: 100%;
-  height: auto;
+main {
+  inline-size: 100%;
+  max-inline-size: var(--content-max);
+  margin-inline: auto;
+  padding: var(--space-page);
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+  line-height: 1.2;
+  margin-block: 0 0.5em;
+}
+
+img,
+svg,
+video,
+iframe {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  min-block-size: var(--tap-target);
 }
 
 code,
 pre {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+pre {
+  max-inline-size: 100%;
+  overflow-x: auto;
 }

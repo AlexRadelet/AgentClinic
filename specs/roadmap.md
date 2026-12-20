@@ -8,6 +8,12 @@ A phase is done when `npm run validate` passes and CI is green. Its
 `validation.md` criteria are written as Vitest tests wherever possible (see
 [tech-stack.md](./tech-stack.md#validating-a-phase)).
 
+Every page a phase adds is **responsive**: it works from a 320px phone to a
+wide desktop, mobile-first, with no horizontal scrolling (see
+[tech-stack.md](./tech-stack.md#responsive-design)). Each phase that adds or
+changes pages checks them at the phone, tablet, and desktop reference
+viewports.
+
 Legend: ☐ not started · ◐ in progress · ☑ done
 
 ---
@@ -43,10 +49,14 @@ Legend: ☐ not started · ◐ in progress · ☑ done
 
 - Add a shared JSX `Layout` with a header, nav, main area, and footer.
 - Use semantic HTML and add a skip link.
+- Lay it out mobile-first: the nav wraps or stacks on phones, without
+  needing JavaScript, and its links are easy to tap.
+- The `Layout` owns the viewport meta tag, so every page gets it.
 
 ### 1.2 Visual identity ☐
 
-- Define CSS design tokens: colors, type scale, and spacing.
+- Define CSS design tokens: colors, a fluid type scale (`clamp()`), spacing,
+  and the shared breakpoints.
 - Give the clinic a calming but cheeky palette. Make it responsive down to
   320px.
 
@@ -54,6 +64,7 @@ Legend: ☐ not started · ◐ in progress · ☑ done
 
 - Add a hero with the tagline "Relief for AI agents from their humans" and
   calls to action that point to the sections to come.
+- The hero stacks on phones and the calls to action are full-width there.
 
 ### 1.4 Not-found page ☐
 
@@ -80,6 +91,8 @@ Legend: ☐ not started · ◐ in progress · ☑ done
 ### 3.2 Ailments list page ☐
 
 - Add `GET /ailments`, which lists ailments as cards.
+- The cards sit in a responsive grid: one column on phones, more as the
+  screen widens.
 
 ### 3.3 Ailment detail page ☐
 
@@ -95,6 +108,7 @@ Legend: ☐ not started · ◐ in progress · ☑ done
 ### 4.2 Therapies pages ☐
 
 - Add `GET /therapies` and `GET /therapies/:slug`.
+- Reuse the responsive card grid from the ailments list.
 
 ### 4.3 Cross-linking ☐
 
@@ -112,11 +126,14 @@ Legend: ☐ not started · ◐ in progress · ☑ done
 
 - Add `GET /agents` and `GET /agents/:slug`, with each agent's current
   ailments.
+- Profiles stack the avatar above the details on phones, and avatars scale
+  with their container.
 
 ### 5.3 Check in a new agent ☐
 
 - Add a form at `/agents/new`, validated with Zod on the server.
 - Show inline errors and work without JavaScript.
+- Inputs are full-width on phones, with tap-friendly controls.
 
 ## Phase 6: Booking appointments
 
@@ -130,6 +147,8 @@ Legend: ☐ not started · ◐ in progress · ☑ done
 - Add `/appointments/new`, where the user picks an agent, a therapy, and a
   free slot.
 - Prevent double-booking on the server.
+- The slot picker works on phones: slots wrap into a grid of tap-friendly
+  buttons, with no horizontal scrolling of the page.
 
 ### 6.3 Confirmation ☐
 
@@ -151,16 +170,19 @@ Legend: ☐ not started · ◐ in progress · ☑ done
 
 - Check keyboard navigation, focus states, and contrast, and run axe checks
   in Playwright.
+- Check every page at 200% zoom and at the 320px phone viewport.
 
 ### 7.2 End-to-end journeys ☐
 
 - Cover browse ailment → therapy → book appointment with Playwright in three
   browsers.
+- Run the journeys at the phone and desktop viewports, and fail if a page
+  scrolls horizontally.
 
 ### 7.3 Performance & SEO ☐
 
 - Add meta tags and Open Graph images. Check that Lighthouse scores at least
-  90 in every category.
+  90 in every category, on both its mobile and desktop profiles.
 
 ### 7.4 Deploy ☐
 

@@ -30,11 +30,11 @@ validate, and bookings work.
 
 ## Stakeholder goals
 
-| Stakeholder            | Goal                                                                        | How we honor it                                                                                                       |
-| ---------------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| **Mary** (Engineering) | A reliable site on a popular TypeScript stack                               | Server-side TypeScript, strict typing, automated tests, small shippable phases (see [tech-stack.md](./tech-stack.md)) |
-| **Susan** (Product)    | Features around agents, their ailments, therapies, and booking appointments | The four core domains above drive the roadmap (see [roadmap.md](./roadmap.md))                                        |
-| **Steve** (Marketing)  | An attractive site that works well in a modern browser                      | A distinctive visual identity, responsive layout, modern CSS, and good accessibility                                  |
+| Stakeholder            | Goal                                                                        | How we honor it                                                                                                                 |
+| ---------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| **Mary** (Engineering) | A reliable site on a popular TypeScript stack                               | Server-side TypeScript, strict typing, automated tests, small shippable phases (see [tech-stack.md](./tech-stack.md))           |
+| **Susan** (Product)    | Features around agents, their ailments, therapies, and booking appointments | The four core domains above drive the roadmap (see [roadmap.md](./roadmap.md))                                                  |
+| **Steve** (Marketing)  | An attractive site that works well in a modern browser                      | A distinctive visual identity, a responsive mobile-first layout from phones to wide screens, modern CSS, and good accessibility |
 
 ## Principles
 
@@ -49,6 +49,10 @@ validate, and bookings work.
    contrast, and quick page loads in modern browsers.
 6. **Typed and tested.** TypeScript in strict mode everywhere. New behavior
    comes with tests.
+7. **Responsive by default.** Every page works on a 320px-wide phone, a
+   tablet, and a wide desktop screen, with no horizontal scrolling. We design
+   for small screens first and enhance for larger ones (see
+   [tech-stack.md](./tech-stack.md#responsive-design)).
 
 ## Out of scope (for now)
 

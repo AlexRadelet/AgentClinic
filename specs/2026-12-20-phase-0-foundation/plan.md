@@ -92,3 +92,12 @@ Added after Phase 0 was validated (decision D10 in
   the fonts, and a 404 over HTTP. This turns P0-4.3 from manual to tested.
 - **6.7** Document the approach in [tech-stack.md](../tech-stack.md) and
   [roadmap.md](../roadmap.md), and add `npm run validate` to the README.
+- **6.8** Make the web UI responsive (decision D11): add mission principle
+  7 and the "Responsive design" rules in tech-stack.md, and add responsive
+  requirements to the UI items of roadmap.md.
+- **6.9** Rewrite `public/style.css` mobile-first: fluid type and spacing
+  with `clamp()`, a centered `main` with fluid padding, wrapping of long
+  words, flexible media, and 44px tap targets for form controls.
+- **6.10** Add `tests/unit/responsive.test.ts` for the viewport meta tag,
+  fixed widths, mobile-first media queries, and the base styles
+  (P0-6.1 to P0-6.4).

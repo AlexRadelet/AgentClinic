@@ -70,3 +70,23 @@ builds the app, starts `node dist/index.js`, and requests it over HTTP.
 ## 5. CI
 
 - [x] **P0-5.1** The latest CI run on the branch is green.
+
+## 6. Responsive design
+
+Added when replanning (decision D11). The rules are in
+[tech-stack.md](../tech-stack.md#responsive-design). Tests in
+`tests/unit/responsive.test.ts`.
+
+- [x] **P0-6.1** _(test)_ The page has
+      `<meta name="viewport" content="width=device-width, initial-scale=1">`,
+      and does not disable zooming.
+- [x] **P0-6.2** _(test)_ No stylesheet in `public/` sets a `width`,
+      `min-width`, `inline-size`, or `min-inline-size` wider than 320px.
+- [x] **P0-6.3** _(test)_ Stylesheets are mobile-first: no `max-width`
+      media queries.
+- [x] **P0-6.4** _(test)_ The base styles wrap long words and keep images
+      inside their container.
+- [ ] **P0-6.5** _(manual)_ In the browser's device toolbar, the home page
+      has no horizontal scrolling and stays readable at the phone
+      (320 × 640), tablet (768 × 1024), and desktop (1280 × 800) viewports,
+      and at 200% zoom.

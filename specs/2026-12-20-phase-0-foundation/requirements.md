@@ -88,6 +88,7 @@ one command each, or all of them with `npm run validate`. CI runs
 | D8  | **npm** is the package manager, and `package-lock.json` is committed.                                                                                                                 | The repo already uses npm scripts. CI uses `npm ci`.                                                         |
 | D9  | **These spec files are written in English.**                                                                                                                                          | Consistent with the rest of `specs/`.                                                                        |
 | D10 | **Validation is automated.** Each `validation.md` item has an ID, and a Vitest test named after it when a test can check it. `npm run validate` is the merge gate, locally and in CI. | Added when replanning after Phase 0, following tech-stack.md. Keeps manual checks to what a test cannot see. |
+| D11 | **The web UI is responsive.** The base stylesheet is mobile-first with fluid sizes, the page has a viewport meta tag, and Vitest checks the rules that HTML and CSS can show.         | Added when replanning after Phase 0: mission principle 7 and the "Responsive design" rules in tech-stack.md. |
 
 ## Constraints
 
@@ -96,4 +97,8 @@ one command each, or all of them with `npm run validate`. CI runs
 - The `GET /` page must be valid, semantic HTML (`<!doctype html>`,
   `lang="en"`, `<title>`, `<main>`), and must work with JavaScript turned
   off.
+- The page and the base stylesheet follow the
+  [responsive design](../tech-stack.md#responsive-design) rules: viewport
+  meta tag, mobile-first CSS, fluid sizes, and no horizontal scrolling from
+  320px up (decision D11).
 - Each task group leaves the repo in a working state.
