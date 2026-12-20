@@ -87,5 +87,8 @@ Added after Phase 0 was validated (decision D10 in
 - **6.5** Add `tests/unit/project.test.ts` for the project setup items:
   removed demo files, no leftovers, strict mode, Node engine, public assets,
   `validate` script, CI workflow, roadmap, and README.
-- **6.6** Document the approach in [tech-stack.md](../tech-stack.md) and
+- **6.6** Add `tests/integration/production-server.test.ts`. It builds the
+  app, starts the production server, and checks the page, the stylesheet,
+  the fonts, and a 404 over HTTP. This turns P0-4.3 from manual to tested.
+- **6.7** Document the approach in [tech-stack.md](../tech-stack.md) and
   [roadmap.md](../roadmap.md), and add `npm run validate` to the README.

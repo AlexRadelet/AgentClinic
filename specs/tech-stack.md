@@ -63,6 +63,9 @@ leaving them as manual checks:
   `it('[P3-2.1] lists every ailment', ...)`, and mark the item _(test)_.
 - Project setup that a test can read (files, config, scripts, CI) is tested
   the same way, in `tests/unit/project.test.ts`.
+- What only the built app shows (static files, the production server) is
+  tested in `tests/integration/`. Those tests build the app, start
+  `node dist/index.js`, and send real HTTP requests.
 - Only what a test cannot see stays manual, such as how a page looks in a
   browser. Mark these items _(manual)_ in `validation.md`.
 - **`npm run validate`** is the single command that checks a phase. It runs
@@ -83,7 +86,8 @@ agentclinic/
 │   ├── db/              # Drizzle schema, client, migrations, seed data
 │   └── lib/             # Shared helpers and Zod schemas
 ├── tests/
-│   ├── unit/            # Vitest
+│   ├── unit/            # Vitest, app.request() and project setup
+│   ├── integration/     # Vitest, built app and production server over HTTP
 │   └── e2e/             # Playwright
 └── vite.config.ts
 ```

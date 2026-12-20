@@ -53,15 +53,19 @@ Tests in `tests/unit/project.test.ts`.
       `specs/roadmap.md`.
 - [x] **P0-3.9** _(test)_ `src/README.md` documents every npm script.
 
-## 4. Manual checks
+## 4. Dev server and production build
+
+P0-4.3 is tested in `tests/integration/production-server.test.ts`, which
+builds the app, starts `node dist/index.js`, and requests it over HTTP.
 
 - [ ] **P0-4.1** _(manual)_ `npm run dev`, then open the printed URL in a
       browser: the page shows "AgentClinic is open" in the JetBrains Sans
       font.
 - [x] **P0-4.2** _(manual)_ Editing the text in `src/server.tsx` while
       `npm run dev` runs updates the page without restarting the server.
-- [x] **P0-4.3** _(manual)_ `npm run build && npm start` serves the page on
-      port 3000, and `/style.css` and the fonts load without 404 errors.
+- [x] **P0-4.3** _(test)_ `npm run build && npm start` serves the same page
+      as the app on port 3000, `/style.css` and both fonts load with the
+      right content type, and an unknown path answers 404.
 
 ## 5. CI
 

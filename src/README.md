@@ -20,7 +20,7 @@ npm run dev        # dev server with hot reload (URL printed in the terminal)
 | `npm run dev`          | Serves the Hono app through Vite, with hot reload                   |
 | `npm run build`        | Builds the Node server into `dist/index.js`                         |
 | `npm start`            | Runs the production build on http://localhost:3000                  |
-| `npm test`             | Runs the Vitest unit tests (`tests/unit/`)                          |
+| `npm test`             | Runs the Vitest unit and integration tests (`tests/`)               |
 | `npm run typecheck`    | Type-checks the project with `tsc --noEmit`                         |
 | `npm run lint`         | Lints with ESLint (`typescript-eslint`), no warnings                |
 | `npm run format`       | Formats every file with Prettier                                    |
