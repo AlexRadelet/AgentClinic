@@ -10,23 +10,23 @@ Legend: ☐ not started · ◐ in progress · ☑ done
 
 ## Phase 0: Foundation
 
-### 0.1 Clean up the scaffold ☐
+### 0.1 Clean up the scaffold ☑
 
 - Remove the WebStorm demo counter, its tips, and its demo markup.
 - Rename the site to "AgentClinic" in `index.html` and `package.json`.
 
-### 0.2 Hono server up ☐
+### 0.2 Hono server up ☑
 
 - Add Hono, `@hono/node-server`, and `@hono/vite-dev-server`.
 - Make `GET /` return "AgentClinic is open" from server-rendered JSX.
 - `npm run dev` serves it with hot reload.
 
-### 0.3 Tooling ☐
+### 0.3 Tooling ☑
 
 - Add ESLint, Vitest, and the first route test for `GET /`.
 - Add `npm run typecheck`, `npm run lint`, and `npm test` scripts.
 
-### 0.4 CI ☐
+### 0.4 CI ☑
 
 - Add a GitHub Actions workflow that runs typecheck, lint, and tests on
   every push.
