@@ -69,4 +69,4 @@ builds the app, starts `node dist/index.js`, and requests it over HTTP.
 
 ## 5. CI
 
-- [ ] **P0-5.1** The latest CI run on the branch is green.
+- [x] **P0-5.1** The latest CI run on the branch is green.
